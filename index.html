@@ -5,7 +5,7 @@
 .vip-card{border:1px solid #e9b94d!important;background:#fffaf0}.vip-tag{background:#fff0bf;color:#8b5e00;font-size:11px;font-weight:800;padding:4px 7px;border-radius:7px;align-self:flex-start}.vip-panel{background:linear-gradient(135deg,#fff9e5,#fff1c9);border:1px solid #e9ca80;color:#654900}.vip-panel .btn{background:#a97405;color:white}.vip-panel h3{color:#604500}.vip-admin{border:1px solid #e9ca80}
 .hero{background:linear-gradient(118deg,#103936,#17594f);padding:26px 20px}.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.quick button{padding:10px 14px;border:0;border-radius:12px;background:#effbf5;color:#10483e;font-weight:700}.quick button+button{background:#c0e9dc}.brandicon,.btn{background:#126450}.vip-card{border:2px solid #bf9138!important}.pick{display:flex;align-items:center;gap:8px;background:#f1f7f5;border-radius:10px;margin:6px 0;padding:10px}.pick input{width:auto}.card fieldset{border:0;padding:0;margin:0 0 14px}.card legend{font-weight:700}.card .field{margin-top:10px}.tabs button.active{background:#126450}.bottom nav button{min-width:0;flex:1}
 </style><script src="https://telegram.org/js/telegram-web-app.js"></script></head>
-<body><main class="app"><header class="header"><div class="logo"><div class="brandicon">JS</div><div><strong>JS PHONE</strong><small>MARKET & SERVICE</small></div></div><span id="mode" class="chip">KATALOG</span></header><section id="screen"></section></main>
+<body><main class="app"><header class="header"><div class="logo"><div class="brandicon">JS</div><div><strong>JS PHONE</strong><small>MARKET & SERVICE · V9</small></div></div><span id="mode" class="chip">KATALOG</span></header><div id="connection" role="status">Katalog yuklanmoqda…</div><section id="screen"></section></main>
 <div class="bottom"><nav id="nav"></nav></div><div id="toast" class="toast hidden" role="status"></div><dialog class="preview-modal" id="photoModal"><div class="row"><strong id="photoTitle">Rasm</strong><button class="smallbtn" data-action="close-photo">Yopish ✕</button></div><img id="largePhoto" alt="Mahsulot rasmi"></dialog>
 <script>
 'use strict';
@@ -15,7 +15,7 @@ const categories={phone:['📱','Telefonlar'],accessory:['🎧','Aksessuarlar'],
 let items=[],me={authenticated:false,admin:false},business='',businessTelegram='',contactItem=null,cart=new Map(),page='shop',filter='',q='',adminData=null,editId=null,photo='',photoBack='',pendingImages=0,busy=false,requestId=null;
 const money=(p,c)=>Number(p).toLocaleString('uz-UZ')+' '+(c==='USD'?'$':'so‘m');
 function toast(text){$('toast').textContent=text;$('toast').classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.add('hidden'),3200)}
-const API_BASE = "https://metro-from-jacksonville-authentication.trycloudflare.com";
+const API_BASE = 'https://YOUR-TUNNEL.trycloudflare.com'; // Cloudflare manzilini shu yerga yozing
 async function api(path,data){let headers={'X-Telegram-Init-Data':tg?.initData||''};let opt={headers};if(data!==undefined){headers['Content-Type']='application/json';opt.method='POST';opt.body=JSON.stringify(data)}let r=await fetch(API_BASE+path,opt);let v=await r.json();if(!r.ok)throw Error(v.error||'Server xatosi');return v}
 let revision=-1,catalogFetching=false,requestSerial=0;
 async function getCatalog(){
@@ -24,7 +24,7 @@ async function getCatalog(){
  if(serial!==requestSerial)return false;
  items=Array.from(new Map(all.map(x=>[x.id,x])).values());business=result.business_phone;businessTelegram=result.business_telegram||'';revision=result.version;return true
 }
-async function load(){let [_,user,cfg]=await Promise.all([getCatalog(),api('/api/me'),api('/api/vip/config')]);me=user;tariff=cfg;$('mode').textContent=me.demo?'DEMO':me.admin?'ADMIN':'KATALOG';render()}
+async function load(){let [_,user,cfg]=await Promise.all([getCatalog(),api('/api/me'),api('/api/vip/config')]);me=user;tariff=cfg;$('connection').hidden=true;$('mode').textContent=me.demo?'DEMO':me.admin?'ADMIN':'KATALOG';render()}
 async function refreshCatalog(force=false){
  if(catalogFetching)return;catalogFetching=true;
  try{let v=await api('/api/catalog/version');if(force||v.version!==revision){if(await getCatalog()&&page==='shop'&&$('products'))renderProducts();}}
@@ -66,6 +66,7 @@ document.addEventListener('click',async e=>{let b=e.target.closest('button');if(
  else if(d.photo){let i=items.find(x=>x.id===Number(d.photo));if(i&&i[d.side]){$('largePhoto').src=i[d.side];$('photoTitle').textContent=d.side==='image_back'?'Orqa tomoni':'Old tomoni';$('photoModal').showModal()}}
  else if(d.vip){if(!requireLogin())return;let r=await api('/api/vip/request',{id:Number(d.vip)});toast('VIP so‘rov #'+r.id+' qabul qilindi');await myListingSection()}
  else if(d.vipdecide){if(d.decision==='active'&&!confirm('To‘lov qonuniy tarzda tasdiqlangan bo‘lsa VIPni faollashtiring. Davom etasizmi?'))return;await api('/api/admin/vip/decide',{id:Number(d.vipdecide),action:d.decision});toast('VIP holati saqlandi');await load()}
+ else if(d.action==='reconnect'){await connectMarket()}
  else if(d.action==='close-photo'){$('photoModal').close()}
  else if(d.filter!==undefined){filter=d.filter;render();refreshCatalog()}
  else if(d.action==='refresh'){await refreshCatalog(true);toast('Katalog yangilandi')}
@@ -100,5 +101,9 @@ try{
  }else if(form.id==='supportForm'){let data=await api('/api/support',{message:(contactItem?'E’lon #'+contactItem.id+' · ':'')+$('support').value});toast('Murojaat #'+data.id+' qabul qilindi');form.reset()}
  else if(form.dataset.ticket){await api('/api/admin/ticket',{id:Number(form.dataset.ticket),reply:new FormData(form).get('reply')});toast('Javob saqlandi');await adminPage()}
 }catch(err){toast(err.message)}finally{busy=false;if(btn)btn.disabled=false}});
-load().catch(e=>{$('screen').innerHTML='<div class="card notice">Serverga ulanib bo‘lmadi. main.py dasturi ishlab turganini tekshiring.</div>';toast(e.message)});
+async function connectMarket(){
+ try{await load()}catch(e){$('connection').hidden=false;$('connection').innerHTML='Katalog bilan aloqa uzildi. <button class="smallbtn" data-action="reconnect">Qayta ulanish</button>'}
+}
+render();
+connectMarket();
 </script></body></html>

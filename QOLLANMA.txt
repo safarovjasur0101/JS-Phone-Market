@@ -1,0 +1,9 @@
+JS PHONE MARKET V9 — GitHub Mini App
+1. ZIP ichidagi JS_MARKET_V9_GITHUB.py faylini market.db yoniga qo‘ying. Eski botni to‘xtating.
+2. python JS_MARKET_V9_GITHUB.py --token-prompt
+3. V9 TAYYOR chiqqach, terminaldagi yangi https://...trycloudflare.com manzilini nusxalang (faqat domen, /market/v9 qo‘shmang).
+4. index.html faylida YOUR-TUNNEL.trycloudflare.com o‘rniga yangi tunnel domenini yozing.
+5. Faqat index.html ni GitHub Pages loyihasiga yuklang. Python, .env, market.db va tokenni GitHubga yuklamang.
+6. BotFather /setmenubutton orqali GitHub Pages URL manzilini belgilang. Botning V9 tugmasi tunnel sahifasini ham ochadi.
+7. Admin uchun .env da ADMIN_ID sozlangan bo‘lishi kerak. Telegram orqali oching.
+Tunnel qayta ishga tushganda manzil o‘zgarishi mumkin: index.html ni yangilang. Server ishlamasa katalog va admin panel ishlamaydi.
