@@ -1,0 +1,12 @@
+﻿JS PHONE MARKET V8 — Windows
+
+1. Ishlayotgan Python bot terminalida Ctrl+C bosing. Cloudflare terminalini ochiq qoldiring.
+2. Avvalgi main.py, market.db va mavjud .env faylingizning zaxira nusxasini oling.
+3. Arxivdagi yangi main.py ni ishlatilayotgan market.db yoniga qo‘ying. Eski botni parallel ishga tushirmang.
+4. Shu papkadagi .env faylida ADMIN_ID qiymatini o‘z Telegram raqamli ID'ingizga sozlang. ID uchun botga /id yuboring. Telefon raqami yoki @username ishlatmang. Admin ID o‘zgarsa botni qayta boshlang.
+5. Shu papkada PowerShell oching va python main.py --token-prompt buyrug‘ini bajaring. Tokenni so‘ralganda terminalga kiriting. Telegramda /start yuboring.
+6. GitHub Pages saytining nashr qilinadigan papkasiga faqat index.html joylang. GitHub'ga Python kodi, .env yoki baza yuklamang. Eski index.html o‘rniga yangisini joylang.
+7. Amaldagi tunnel manzili index.html ichidagi API_BASE qatorida. Tunnel manzili almashsa shu qatorni yangilab, index.html ni yana joylang. Python va tunnel ochiq tursin. Ommaviy tunnel bilan faqat oddiy rejimni ishlating.
+8. Admin akkauntingizdan Mini App → Admin → Yangi mahsulot. Bo‘limdan Telefonlar yoki Aksessuarlar tanlang, rasm va narx kiriting. Faol mahsulot qatordagi VIP yoqish tugmasi to‘lovni qo‘lda tasdiqlash uchun.
+9. Oddiy reklama bepul; VIP dastlab 5 000 so‘m. Avvalgi VIP muddati saqlanadi (yangi bazada 7 kun). Tarifni keyin admin panelda o‘zgartirish mumkin.
+10. Reklama va ta’mir so‘rovlari Admin → Murojaatlar bo‘limida raqam bilan ko‘rinadi. Admin javobini bot orqali yetkazish uchun server Telegram ID ni saqlaydi. Bu panel darajasidagi anonimlik. Bot foydalanuvchining shaxsiy profilini so‘rovga biriktirmaydi.
